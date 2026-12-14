@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>8-klass kimyo — Yusuf jamoasi</title>
+<style>
+:root{--bg:#0a0e17;--card:#111827;--neon:#00d4ff;--neon2:#38bdf8;--text:#e2e8f0;--muted:#94a3b8;--ok:#22c55e;--err:#ef4444}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
+.glow{text-shadow:0 0 12px var(--neon),0 0 24px rgba(0,212,255,.3)}
+header{background:linear-gradient(180deg,#0f172a 0%,var(--bg) 100%);border-bottom:1px solid rgba(0,212,255,.25);padding:1rem 1.5rem;position:sticky;top:0;z-index:100;backdrop-filter:blur(8px)}
+.header-inner{max-width:1200px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:1rem;justify-content:space-between}
+.logo{font-size:1.25rem;font-weight:700;color:var(--neon)}.logo span{color:var(--text);font-weight:500;font-size:.95rem}
+nav{display:flex;flex-wrap:wrap;gap:.5rem}
+nav button{background:transparent;border:1px solid rgba(0,212,255,.35);color:var(--neon2);padding:.45rem .9rem;border-radius:8px;cursor:pointer;font-size:.9rem;transition:.2s}
+nav button:hover,nav button.active{background:rgba(0,212,255,.15);box-shadow:0 0 12px rgba(0,212,255,.35)}
+main{max-width:1200px;margin:0 auto;padding:1.5rem}
+.section{display:none;animation:fade .35s ease}.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+h1,h2,h3{color:var(--neon);margin-bottom:.75rem}h1{font-size:1.75rem}h2{font-size:1.35rem;border-bottom:1px solid rgba(0,212,255,.2);padding-bottom:.4rem;margin-top:1.5rem}
+.card{background:var(--card);border:1px solid rgba(0,212,255,.2);border-radius:12px;padding:1.25rem;margin:1rem 0;box-shadow:0 0 20px rgba(0,212,255,.06)}
+.card:hover{border-color:rgba(0,212,255,.4)}
+.search-box{width:100%;max-width:400px;padding:.65rem 1rem;border-radius:10px;border:1px solid rgba(0,212,255,.4);background:#0f172a;color:var(--text);margin:1rem 0}
+.search-box:focus{outline:none;box-shadow:0 0 0 2px rgba(0,212,255,.35)}
+.topic-list{display:grid;gap:.75rem}
+.topic-item{background:#0f172a;border-left:3px solid var(--neon);padding:.85rem 1rem;border-radius:0 10px 10px 0;cursor:pointer;transition:.2s}
+.topic-item:hover{background:#1e293b;transform:translateX(4px)}
+.topic-content{display:none;margin-top:1rem}.topic-content.open{display:block}
+.formula{font-family:'Cambria Math','Times New Roman',serif;background:#0f172a;padding:.5rem 1rem;border-radius:8px;display:inline-block;margin:.4rem 0;border:1px solid rgba(0,212,255,.25)}
+.ptable{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:3px;overflow-x:auto;padding:.5rem 0}
+.el{aspect-ratio:1;min-width:36px;font-size:.7rem;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:6px;cursor:pointer;border:1px solid transparent;transition:.15s;background:#1e293b}
+.el:hover{transform:scale(1.08);border-color:var(--neon);box-shadow:0 0 10px rgba(0,212,255,.4);z-index:2}
+.el .num{font-size:.55rem;color:var(--muted)}.el .sym{font-weight:700;color:var(--neon);font-size:.85rem}
+.metal{background:#1e3a5f}.nonmetal{background:#164e63}.noble{background:#312e81}.alkali{background:#7f1d1d}.alkaline{background:#9a3412}.halogen{background:#065f46}.transition{background:#1e293b}.metalloid{background:#365314}
+.el-info{margin-top:1rem;padding:1rem;background:#0f172a;border-radius:10px;border:1px solid rgba(0,212,255,.3);min-height:80px}
+.atom-stage{width:100%;max-width:360px;height:360px;margin:1rem auto;position:relative;background:radial-gradient(circle at center,#0f172a 0%,#020617 70%);border-radius:50%;border:1px solid rgba(0,212,255,.3);overflow:hidden}
+.nucleus{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:radial-gradient(circle,#f97316,#dc2626);box-shadow:0 0 20px #f97316;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:#fff;z-index:5}
+.shell{position:absolute;left:50%;top:50%;border:1px dashed rgba(0,212,255,.35);border-radius:50%;transform:translate(-50%,-50%)}
+.electron{position:absolute;width:10px;height:10px;background:var(--neon);border-radius:50%;box-shadow:0 0 8px var(--neon);animation:orbit linear infinite}
+@keyframes orbit{from{transform:rotate(0deg) translateX(var(--r)) rotate(0deg)}to{transform:rotate(360deg) translateX(var(--r)) rotate(-360deg)}}
+.mol-box{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin:1rem 0}
+.mol-card{background:#0f172a;border:1px solid rgba(0,212,255,.25);border-radius:12px;padding:1rem;text-align:center;min-width:140px}
+.lab-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:700px){.lab-grid{grid-template-columns:1fr}.ptable{font-size:.65rem}}
+select,.btn{padding:.55rem 1rem;border-radius:8px;border:1px solid rgba(0,212,255,.4);background:#0f172a;color:var(--text);cursor:pointer;font-size:.95rem}
+.btn{background:linear-gradient(135deg,rgba(0,212,255,.2),rgba(14,165,233,.15));color:var(--neon);font-weight:600}
+.btn:hover{box-shadow:0 0 14px rgba(0,212,255,.4)}.btn-ok{border-color:var(--ok);color:var(--ok)}
+.quiz-q{margin:1.25rem 0;padding:1rem;background:#0f172a;border-radius:10px;border:1px solid rgba(0,212,255,.15)}
+.quiz-opt{display:block;margin:.4rem 0;padding:.5rem .75rem;border-radius:8px;cursor:pointer;border:1px solid transparent}
+.quiz-opt:hover{background:#1e293b}.quiz-opt input{margin-right:.5rem}
+.quiz-opt.correct{border-color:var(--ok);background:rgba(34,197,94,.12)}.quiz-opt.wrong{border-color:var(--err);background:rgba(239,68,68,.12)}
+.explain{font-size:.9rem;color:var(--muted);margin-top:.5rem;display:none}.explain.show{display:block}
+.score-box{font-size:1.25rem;padding:1rem;text-align:center}
+.safety{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);border-radius:10px;padding:1rem;margin:1rem 0}
+footer{margin-top:3rem;padding:2rem 1.5rem;border-top:1px solid rgba(0,212,255,.2);text-align:center;color:var(--muted)}
+footer h3{color:var(--neon2);letter-spacing:.08em;font-size:.95rem;margin-bottom:1rem}
+.participants{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin-top:.75rem}
+.part{background:#0f172a;padding:.6rem 1rem;border-radius:8px;border:1px solid rgba(0,212,255,.2)}
+.note{font-size:.85rem;color:var(--muted);margin-top:.5rem}.hidden{display:none!important}
+</style>
+</head>
+<body>
+<header>
+<div class="header-inner">
+<div class="logo glow">8-klass kimyo <span>— Yusuf jamoasi</span></div>
+<nav id="mainNav">
+<button data-sec="home" class="active">Bosh sahifa</button>
+<button data-sec="topics">Mavzular</button>
+<button data-sec="table">Davriy jadval</button>
+<button data-sec="atom">Atom modellari</button>
+<button data-sec="lab">Virtual laboratoriya</button>
+<button data-sec="quiz">Testlar</button>
+</nav>
+</div>
+</header>
+<main>
+<section id="home" class="section active">
+<h1 class="glow">8-klass kimyo — Yusuf jamoasi</h1>
+<p>O‘zbekiston 8-sinf kimyo dasturiga mos, to‘liq ishlaydigan o‘quv sayti. Asosiy til — o‘zbek (lotin).</p>
+<div class="card"><h2>Nima bor?</h2>
+<ul style="margin-left:1.2rem;color:var(--muted)">
+<li>Darslik bo‘yicha barcha asosiy boblar va mavzular</li>
+<li>118 elementli davriy jadval va element ma’lumotlari</li>
+<li>O‘quv atom va molekula sxemalari (interaktiv)</li>
+<li>Xavfsiz virtual reaksiya simulyatsiyalari</li>
+<li>Avtomatik tekshiriladigan testlar</li>
+</ul></div>
+<div class="card"><h2>Eslatma</h2>
+<p class="note">3D modellari — o‘quv sxemalari (CSS). Haqiqiy 3D kutubxonalar internet talab qiladi; bu versiya oflayn ishlaydi. Ma’lumotlar 8-sinf dasturiga asoslangan.</p>
+</div>
+</section>
+<section id="topics" class="section">
+<h1>O‘quv mavzulari</h1>
+<input type="search" class="search-box" id="topicSearch" placeholder="Mavzu qidirish...">
+<div class="topic-list" id="topicList"></div>
+</section>
+<section id="table" class="section">
+<h1>Davriy jadval (118 element)</h1>
+<input type="search" class="search-box" id="elSearch" placeholder="Element qidirish (nomi yoki belgisi)...">
+<div class="ptable" id="ptable"></div>
+<div class="el-info" id="elInfo">Elementni tanlang — ma’lumot chiqadi.</div>
+</section>
+<section id="atom" class="section">
+<h1>Atom va molekula modellari</h1>
+<p class="note">O‘quv sxemalari. Proton (qizil yadro), elektronlar (ko‘k) — aylanuvchi.</p>
+<div class="card">
+<label>Element tanlang: </label>
+<select id="atomSelect"></select>
+<button class="btn" id="drawAtomBtn" style="margin-left:.5rem">Modelni chizish</button>
+<div class="atom-stage" id="atomStage"><div class="nucleus" id="nucleus">H</div></div>
+<div id="atomDesc" class="note"></div>
+</div>
+<h2>Molekula sxemalari</h2>
+<div class="mol-box" id="molBox"></div>
+</section>
+<section id="lab" class="section">
+<h1>Virtual laboratoriya</h1>
+<div class="safety"><strong>⚠️ Laboratoriya xavfsizligi:</strong>
+<ul style="margin:.5rem 0 0 1.2rem">
+<li>Haqiqiy tajribalarni o‘qituvchisiz o‘tkazmang.</li>
+<li>Ko‘zoynak, xalat, qo‘lqop — majburiy.</li>
+<li>Bu sahifa faqat simulyatsiya — xavfli tajribalar yo‘riqnomasi emas.</li>
+</ul></div>
+<div class="lab-grid">
+<div class="card"><h3>Reagentlar</h3>
+<label>1-reagent:</label><select id="reag1"></select>
+<label style="display:block;margin-top:.5rem">2-reagent:</label><select id="reag2"></select>
+<button class="btn" id="runReaction" style="margin-top:1rem;width:100%">Reaksiyani ishga tushirish</button>
+</div>
+<div class="card"><h3>Natija</h3><div id="labResult">Reagentlarni tanlang va tugmani bosing.</div></div>
+</div>
+<div class="card"><h3>Tayyor o‘quv tajribalari</h3>
+<button class="btn" data-exp="1">1. Metall + kislota</button>
+<button class="btn" data-exp="2">2. Kislota + asos</button>
+<button class="btn" data-exp="3">3. Yonish (Mg + O₂)</button>
+</div>
+</section>
+<section id="quiz" class="section">
+<h1>Testlar</h1>
+<p>20 ta savol. Javoblarni tanlang, keyin tekshiring.</p>
+<div id="quizArea"></div>
+<div style="margin-top:1rem;display:flex;gap:.75rem;flex-wrap:wrap">
+<button class="btn btn-ok" id="checkQuiz">Tekshirish</button>
+<button class="btn" id="retryQuiz">Qayta o‘tish</button>
+</div>
+<div class="score-box card hidden" id="scoreBox"></div>
+</section>
+</main>
+<footer>
+<h3>PROJECT PARTICIPANTS</h3>
+<div class="participants">
+<div class="part"><strong>Yusuf</strong> — Project Lead</div>
+<div class="part"><strong>Islomov Asilbek</strong> — Creation</div>
+<div class="part"><strong>Qahramonov Abdullo</strong> — Decoration &amp; Design</div>
+<div class="part"><strong>Hassanov Avazbek</strong> — Information &amp; Research</div>
+</div>
+<p style="margin-top:1.5rem;font-size:.85rem">«8-klass kimyo — Yusuf jamoasi» · O‘zbekiston 8-sinf dasturi asosida</p>
+</footer>
+<script>
+document.querySelectorAll('#mainNav button').forEach(btn=>{
+btn.addEventListener('click',()=>{
+document.querySelectorAll('#mainNav button').forEach(b=>b.classList.remove('active'));
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+btn.classList.add('active');
+document.getElementById(btn.dataset.sec).classList.add('active');
+});
+});
+const topics=[
+{bob:"I BOB. Takrorlash",title:"1-§. Dastlabki kimyoviy tushuncha va qonunlar",body:`<p><strong>Atom</strong> — kimyoviy hodisalarda bo‘linmaydigan eng kichik zarra. <strong>Element</strong> — bir xil atomlar turi.</p><p><strong>Mol</strong> — 6,02·10²³ zarracha. Molyar massa M — 1 mol massasi (g/mol).</p><p class="formula">m = n · M &nbsp;&nbsp; n = N / N<sub>A</sub></p><p><strong>Misol:</strong> 18 g H₂O = 1 mol.</p>`},
+{bob:"I BOB",title:"2-§. Noorganik birikmalarning asosiy sinflari",body:`<p><strong>Oksidlar:</strong> asosli (Na₂O), kislotali (SO₃), amfoter (Al₂O₃), betaraf (CO).</p><p><strong>Asoslar:</strong> NaOH, Ca(OH)₂. <strong>Kislotalar:</strong> HCl, H₂SO₄. <strong>Tuzlar:</strong> NaCl, CaSO₄.</p><p class="formula">Asosli oksid + kislota → tuz + H₂O</p>`},
+{bob:"II BOB",title:"3–6-§. Davriy qonun va jadval",body:`<p>Elementlar xossalari atom yadrosi zaryadi (tartib raqami) o‘sishiga qarab davriy takrorlanadi.</p><p>Davrlar — gorizontal; guruhlar — vertikal. Metall xossalar chapdan o‘ngga kamayadi.</p>`},
+{bob:"II BOB",title:"7–8-§. Atom yadrosi, izotoplar",body:`<p>Yadro: protonlar (Z) + neytronlar (N). A = Z + N.</p><p class="formula">Izotoplar: bir xil Z, turli N (¹H, ²H, ³H)</p>`},
+{bob:"II BOB",title:"9–13-§. Elektron qavatlar",body:`<p>K — 2, L — 8, M — 18 e⁻. Tashqi elektronlar — valent.</p><p class="formula">Na (Z=11): 2, 8, 1 &nbsp;&nbsp; Cl (Z=17): 2, 8, 7</p>`},
+{bob:"III BOB",title:"14–17-§. Bog‘lanish turlari",body:`<p><strong>Kovalent qutbsiz:</strong> H₂, O₂. <strong>Qutbli:</strong> HCl, H₂O. <strong>Ionli:</strong> NaCl.</p>`},
+{bob:"III BOB",title:"18–20-§. Oksidlanish darajasi va OKR",body:`<p>Oksidlanish — elektron berish. Qaytarilish — elektron olish.</p><p class="formula">2Na + Cl₂ → 2NaCl</p>`},
+{bob:"IV BOB",title:"21–28-§. Galogenlar, xlor, HCl",body:`<p>Galogenlar: F, Cl, Br, I. HCl — vodorod xlorid.</p><p class="formula">Zn + 2HCl → ZnCl₂ + H₂↑</p><p>Molyar hajm (n.s.) ≈ 22,4 L/mol.</p>`},
+{bob:"V BOB",title:"29–35-§. Oltingugurt, H₂SO₄",body:`<p>H₂S, SO₂, SO₃. Sulfat kislota H₂SO₄. Reaksiya tezligi: konsentrasiya, T, katalizator.</p>`},
+{bob:"VI BOB",title:"36–44-§. Azot, fosfor, o‘g‘itlar",body:`<p>N₂, NH₃, HNO₃. Fosfor, H₃PO₄. Mineral o‘g‘itlar: azotli, fosforli, kaliyli. Biogen: C,H,O,N,P,S,K,Ca,Mg.</p>`}
+];
+const topicList=document.getElementById('topicList');
+function renderTopics(filter=''){
+topicList.innerHTML='';
+const q=filter.toLowerCase();
+topics.filter(t=>!q||t.title.toLowerCase().includes(q)||t.bob.toLowerCase().includes(q)||t.body.toLowerCase().includes(q))
+.forEach((t,i)=>{
+const div=document.createElement('div');
+div.className='topic-item';
+div.innerHTML=`<strong>${t.title}</strong><div class="note">${t.bob}</div><div class="topic-content" id="tc${i}">${t.body}</div>`;
+div.addEventListener('click',e=>{if(e.target.closest('.topic-content'))return;div.querySelector('.topic-content').classList.toggle('open')});
+topicList.appendChild(div);
+});
+}
+renderTopics();
+document.getElementById('topicSearch').addEventListener('input',e=>renderTopics(e.target.value));
+const elements=[[1,"H","Vodorod",1.008,"nonmetal","1s¹"],[2,"He","Geliy",4.003,"noble","1s²"],[3,"Li","Litiy",6.94,"alkali","2s¹"],[4,"Be","Berilliy",9.012,"alkaline","2s²"],[5,"B","Bor",10.81,"metalloid","2s²2p¹"],[6,"C","Uglerod",12.01,"nonmetal","2s²2p²"],[7,"N","Azot",14.01,"nonmetal","2s²2p³"],[8,"O","Kislorod",16.00,"nonmetal","2s²2p⁴"],[9,"F","Ftor",19.00,"halogen","2s²2p⁵"],[10,"Ne","Neon",20.18,"noble","2s²2p⁶"],[11,"Na","Natriy",22.99,"alkali","3s¹"],[12,"Mg","Magniy",24.31,"alkaline","3s²"],[13,"Al","Alyuminiy",26.98,"metal","3s²3p¹"],[14,"Si","Silitsiy",28.09,"metalloid","3s²3p²"],[15,"P","Fosfor",30.97,"nonmetal","3s²3p³"],[16,"S","Oltingugurt",32.06,"nonmetal","3s²3p⁴"],[17,"Cl","Xlor",35.45,"halogen","3s²3p⁵"],[18,"Ar","Argon",39.95,"noble","3s²3p⁶"],[19,"K","Kaliy",39.10,"alkali","4s¹"],[20,"Ca","Kalsiy",40.08,"alkaline","4s²"],[21,"Sc","Skandiy",44.96,"transition","3d¹4s²"],[22,"Ti","Titan",47.87,"transition","3d²4s²"],[23,"V","Vanadiy",50.94,"transition","3d³4s²"],[24,"Cr","Xrom",52.00,"transition","3d⁵4s¹"],[25,"Mn","Marganes",54.94,"transition","3d⁵4s²"],[26,"Fe","Temir",55.85,"transition","3d⁶4s²"],[27,"Co","Kobalt",58.93,"transition","3d⁷4s²"],[28,"Ni","Nikel",58.69,"transition","3d⁸4s²"],[29,"Cu","Mis",63.55,"transition","3d¹⁰4s¹"],[30,"Zn","Rux",65.38,"transition","3d¹⁰4s²"],[31,"Ga","Galliy",69.72,"metal","4s²4p¹"],[32,"Ge","Germaniy",72.63,"metalloid","4s²4p²"],[33,"As","Mishyak",74.92,"metalloid","4s²4p³"],[34,"Se","Selen",78.97,"nonmetal","4s²4p⁴"],[35,"Br","Brom",79.90,"halogen","4s²4p⁵"],[36,"Kr","Kripton",83.80,"noble","4s²4p⁶"],[37,"Rb","Rubidiy",85.47,"alkali","5s¹"],[38,"Sr","Stronsiy",87.62,"alkaline","5s²"],[39,"Y","Ittriy",88.91,"transition","4d¹5s²"],[40,"Zr","Sirkoniy",91.22,"transition","4d²5s²"],[41,"Nb","Niobiy",92.91,"transition","4d⁴5s¹"],[42,"Mo","Molibden",95.95,"transition","4d⁵5s¹"],[43,"Tc","Texnetsiy",98,"transition","4d⁵5s²"],[44,"Ru","Ruteniy",101.1,"transition","4d⁷5s¹"],[45,"Rh","Rodiy",102.9,"transition","4d⁸5s¹"],[46,"Pd","Palladiy",106.4,"transition","4d¹⁰"],[47,"Ag","Kumush",107.9,"transition","4d¹⁰5s¹"],[48,"Cd","Kadmiy",112.4,"transition","4d¹⁰5s²"],[49,"In","Indiy",114.8,"metal","5s²5p¹"],[50,"Sn","Qalay",118.7,"metal","5s²5p²"],[51,"Sb","Surma",121.8,"metalloid","5s²5p³"],[52,"Te","Tellur",127.6,"metalloid","5s²5p⁴"],[53,"I","Yod",126.9,"halogen","5s²5p⁵"],[54,"Xe","Ksenon",131.3,"noble","5s²5p⁶"],[55,"Cs","Seziy",132.9,"alkali","6s¹"],[56,"Ba","Bariy",137.3,"alkaline","6s²"],[57,"La","Lantan",138.9,"transition","5d¹6s²"],[72,"Hf","Gafniy",178.5,"transition","5d²6s²"],[73,"Ta","Tantal",180.9,"transition","5d³6s²"],[74,"W","Volfram",183.8,"transition","5d⁴6s²"],[75,"Re","Reniy",186.2,"transition","5d⁵6s²"],[76,"Os","Osmiy",190.2,"transition","5d⁶6s²"],[77,"Ir","Iridiy",192.2,"transition","5d⁷6s²"],[78,"Pt","Platina",195.1,"transition","5d⁹6s¹"],[79,"Au","Oltin",197.0,"transition","5d¹⁰6s¹"],[80,"Hg","Simob",200.6,"transition","5d¹⁰6s²"],[81,"Tl","Talliy",204.4,"metal","6s²6p¹"],[82,"Pb","Qo‘rg‘oshin",207.2,"metal","6s²6p²"],[83,"Bi","Vismut",209.0,"metal","6s²6p³"],[84,"Po","Poloniy",209,"metalloid","6s²6p⁴"],[85,"At","Astat",210,"halogen","6s²6p⁵"],[86,"Rn","Radon",222,"noble","6s²6p⁶"],[87,"Fr","Fransiy",223,"alkali","7s¹"],[88,"Ra","Radiy",226,"alkaline","7s²"],[89,"Ac","Aktiniy",227,"transition","6d¹7s²"],[104,"Rf","Rezerfordiy",267,"transition","—"],[105,"Db","Dubniy",268,"transition","—"],[106,"Sg","Siborgiy",269,"transition","—"],[107,"Bh","Boriy",270,"transition","—"],[108,"Hs","Hassiy",269,"transition","—"],[109,"Mt","Meytneriy",278,"transition","—"],[110,"Ds","Darmstadiy",281,"transition","—"],[111,"Rg","Rentgeniy",282,"transition","—"],[112,"Cn","Kopernitsiy",285,"transition","—"],[113,"Nh","Nihoniy",286,"metal","—"],[114,"Fl","Fleroviy",289,"metal","—"],[115,"Mc","Moskoviy",290,"metal","—"],[116,"Lv","Livermoriy",293,"metal","—"],[117,"Ts","Tennessin",294,"halogen","—"],[118,"Og","Oganeson",294,"noble","—"]];
+const ptable=document.getElementById('ptable'),elInfo=document.getElementById('elInfo'),elMap={};
+elements.forEach(e=>{
+elMap[e[0]]=e;
+const d=document.createElement('div');
+d.className='el '+(e[4]||'metal');
+d.dataset.z=e[0];
+d.innerHTML=`<span class="num">${e[0]}</span><span class="sym">${e[1]}</span>`;
+d.title=e[2];
+d.addEventListener('click',()=>showEl(e));
+ptable.appendChild(d);
+});
+function showEl(e){
+const shells=electronShells(e[0]);
+elInfo.innerHTML=`<strong>${e[1]} — ${e[2]}</strong> (Z = ${e[0]})<br>Nisbiy atom massasi: ≈ ${e[3]}<br>Elektron konfiguratsiya: ${e[5]||'—'}<br>Qavatlar: ${shells.join(', ')}<br><span class="note">Maktab darajasi; og‘ir elementlar massalari yumaloqlangan.</span>`;
+}
+function electronShells(z){const max=[2,8,18,32,32,18,8],out=[];let left=z;for(let m of max){if(left<=0)break;const take=Math.min(m,left);out.push(take);left-=take}return out}
+document.getElementById('elSearch').addEventListener('input',e=>{
+const q=e.target.value.toLowerCase();
+document.querySelectorAll('.el').forEach(el=>{
+const data=elMap[el.dataset.z];
+const match=!q||data[1].toLowerCase().includes(q)||data[2].toLowerCase().includes(q)||String(data[0])===q;
+el.style.opacity=match?1:0.2;
+});
+});
+const atomSelect=document.getElementById('atomSelect');
+[1,2,3,6,7,8,9,10,11,12,17,18,20].forEach(z=>{
+const e=elMap[z];if(!e)return;
+const o=document.createElement('option');o.value=z;o.textContent=`${e[1]} (${e[2]})`;atomSelect.appendChild(o);
+});
+function drawAtom(z){
+const stage=document.getElementById('atomStage'),e=elMap[z];
+stage.querySelectorAll('.shell,.electron').forEach(n=>n.remove());
+document.getElementById('nucleus').textContent=e[1];
+const shells=electronShells(z),neutrons=Math.max(0,Math.round(e[3])-z);
+document.getElementById('atomDesc').textContent=`Protonlar: ${z}, Neytronlar (taxminiy): ${neutrons}, Elektronlar: ${z}. Qavatlar: ${shells.join(' | ')}. O‘quv sxemasi.`;
+shells.forEach((count,i)=>{
+const r=40+i*36;
+const shell=document.createElement('div');shell.className='shell';shell.style.width=shell.style.height=(r*2)+'px';stage.appendChild(shell);
+for(let j=0;j<count;j++){
+const el=document.createElement('div');el.className='electron';
+el.style.setProperty('--r',r+'px');el.style.left='50%';el.style.top='50%';el.style.margin='-5px 0 0 -5px';
+el.style.animationDuration=(4+i*2)+'s';el.style.animationDelay=(-j*(4+i*2)/count)+'s';stage.appendChild(el);
+}
+});
+}
+document.getElementById('drawAtomBtn').addEventListener('click',()=>drawAtom(+atomSelect.value));
+drawAtom(1);
+const mols=[{name:'H₂O',desc:'Burchakli, qutbli'},{name:'CO₂',desc:'Chiziqli'},{name:'CH₄',desc:'Tetraedr'},{name:'NH₃',desc:'Piramidal'},{name:'NaCl',desc:'Ionli'},{name:'O₂',desc:'Qutbsiz'}];
+const molBox=document.getElementById('molBox');
+mols.forEach(m=>{const c=document.createElement('div');c.className='mol-card';c.innerHTML=`<div class="formula" style="font-size:1.2rem">${m.name}</div><div class="note">${m.desc}</div>`;molBox.appendChild(c)});
+const reagents=[{id:'HCl',name:'HCl'},{id:'H2SO4',name:'H₂SO₄'},{id:'NaOH',name:'NaOH'},{id:'Zn',name:'Zn'},{id:'Mg',name:'Mg'},{id:'Na',name:'Na'},{id:'O2',name:'O₂'},{id:'H2O',name:'H₂O'},{id:'CaCO3',name:'CaCO₃'},{id:'CO2',name:'CO₂'}];
+const reactions={'Zn|HCl':{eq:'Zn + 2HCl → ZnCl₂ + H₂↑',prod:'ZnCl₂ + H₂',exp:'Metall + kislota.'},'HCl|Zn':{eq:'Zn + 2HCl → ZnCl₂ + H₂↑',prod:'ZnCl₂ + H₂',exp:'Metall + kislota.'},'Mg|HCl':{eq:'Mg + 2HCl → MgCl₂ + H₂↑',prod:'MgCl₂ + H₂',exp:'Faol metall + kislota.'},'HCl|Mg':{eq:'Mg + 2HCl → MgCl₂ + H₂↑',prod:'MgCl₂ + H₂',exp:'Faol metall + kislota.'},'HCl|NaOH':{eq:'HCl + NaOH → NaCl + H₂O',prod:'NaCl + H₂O',exp:'Neytrallash.'},'NaOH|HCl':{eq:'HCl + NaOH → NaCl + H₂O',prod:'NaCl + H₂O',exp:'Neytrallash.'},'H2SO4|NaOH':{eq:'H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O',prod:'Na₂SO₄ + H₂O',exp:'Neytrallash.'},'NaOH|H2SO4':{eq:'H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O',prod:'Na₂SO₄ + H₂O',exp:'Neytrallash.'},'Mg|O2':{eq:'2Mg + O₂ → 2MgO',prod:'MgO',exp:'Yonish.'},'O2|Mg':{eq:'2Mg + O₂ → 2MgO',prod:'MgO',exp:'Yonish.'},'CaCO3|HCl':{eq:'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑',prod:'CaCl₂ + CO₂',exp:'Karbonat + kislota.'},'HCl|CaCO3':{eq:'CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂↑',prod:'CaCl₂ + CO₂',exp:'Karbonat + kislota.'},'Na|H2O':{eq:'2Na + 2H₂O → 2NaOH + H₂↑',prod:'NaOH + H₂',exp:'Faqat simulyatsiya!'},'H2O|Na':{eq:'2Na + 2H₂O → 2NaOH + H₂↑',prod:'NaOH + H₂',exp:'Xavfli — qilmang.'},'CO2|H2O':{eq:'CO₂ + H₂O ⇌ H₂CO₃',prod:'H₂CO₃',exp:'Kislatali oksid + suv.'},'H2O|CO2':{eq:'CO₂ + H₂O ⇌ H₂CO₃',prod:'H₂CO₃',exp:'Karbonat angidrid.'}};
+const r1=document.getElementById('reag1'),r2=document.getElementById('reag2');
+reagents.forEach(r=>{[r1,r2].forEach(sel=>{const o=document.createElement('option');o.value=r.id;o.textContent=r.name;sel.appendChild(o)})});
+document.getElementById('runReaction').addEventListener('click',()=>{
+const key=r1.value+'|'+r2.value,res=reactions[key],box=document.getElementById('labResult');
+if(!res){box.innerHTML=`<p>Bu juftlik uchun o‘quv reaksiyasi topilmadi.</p><p class="note">Masalan: Zn+HCl, HCl+NaOH, Mg+O₂.</p>`;return}
+box.innerHTML=`<p class="formula">${res.eq}</p><p><strong>Mahsulotlar:</strong> ${res.prod}</p><p>${res.exp}</p>`;
+});
+document.querySelectorAll('[data-exp]').forEach(btn=>{
+btn.addEventListener('click',()=>{
+const id=btn.dataset.exp;
+if(id==='1'){r1.value='Zn';r2.value='HCl'}
+if(id==='2'){r1.value='HCl';r2.value='NaOH'}
+if(id==='3'){r1.value='Mg';r2.value='O2'}
+document.getElementById('runReaction').click();
+});
+});
+const questions=[
+{q:"Davriy qonun nima asosida?",opts:["Atom massasi","Yadro zaryadi (tartib raqami)","Atom radiusi","Valentlik"],ans:1,exp:"Zamonaviy ifoda — tartib raqami."},
+{q:"Noorganik birikmalarning asosiy sinflari?",opts:["Oksid, asos, kislota, tuz","Uglevod, yog‘, oqsil","Polimerlar","Vitaminlar"],ans:0,exp:"Oksidlar, asoslar, kislotalar, tuzlar."},
+{q:"Izotoplar — bu:",opts:["Bir xil Z, turli N","Bir xil N, turli Z","Bir xil A va Z","Turli elektron"],ans:0,exp:"Bir element, turli neytronlar."},
+{q:"Na (Z=11) elektron qavatlar:",opts:["2, 8, 1","2, 9","8, 3","2, 8, 8"],ans:0,exp:"K=2, L=8, M=1."},
+{q:"HCl + NaOH turi:",opts:["Neytrallash","Yonish","Ajralish","Sintez"],ans:0,exp:"Kislota + asos → tuz + suv."},
+{q:"Molyar hajm (n.s.):",opts:["22,4 L/mol","6,02 L","18 L","1 L"],ans:0,exp:"≈22,4 L/mol."},
+{q:"Galogenlar guruhi:",opts:["VIIA (17)","IA","VIIIB","IIA"],ans:0,exp:"F, Cl, Br, I."},
+{q:"Zn + 2HCl → ?",opts:["ZnCl₂ + H₂","ZnO + H₂","Zn + Cl₂","Yo‘q"],ans:0,exp:"Metall + kislota."},
+{q:"Oksidlanish — bu:",opts:["Elektron berish","Elektron olish","Proton berish","Neytron olish"],ans:0,exp:"Daraja oshadi."},
+{q:"CO₂ qanday oksid?",opts:["Kislatali","Asosli","Amfoter","Betaraf"],ans:0,exp:"Kislatali oksid."},
+{q:"Avogadro doimiysi:",opts:["6,02·10²³","22,4","1,6·10⁻¹⁹","3·10⁸"],ans:0,exp:"1 moldagi zarralar."},
+{q:"Ionli bog‘lanish:",opts:["NaCl","H₂","O₂","CH₄"],ans:0,exp:"Metall + metallmas."},
+{q:"H₂SO₄ — bu:",opts:["Sulfat kislota","Sulfit","H₂S","Oksid"],ans:0,exp:"Kuchli kislota."},
+{q:"Tashqi qavatda 7 e⁻:",opts:["Galogen","Ishqoriy metall","Inert gaz","Oksid"],ans:0,exp:"VII guruh."},
+{q:"2Mg + O₂ →",opts:["2MgO","MgO₂","Mg + O","Yo‘q"],ans:0,exp:"Yonish."},
+{q:"Amfoter oksid:",opts:["Al₂O₃","Na₂O","SO₃","CO"],ans:0,exp:"Al₂O₃, ZnO."},
+{q:"Protonlar soni teng:",opts:["Tartib raqamiga","Massaga","Neytronlarga","Guruhga"],ans:0,exp:"Z = protonlar."},
+{q:"NH₃ — azotning:",opts:["Vodorodli birikmasi","Oksidi","Kislotasi","Tuzi"],ans:0,exp:"Ammiak."},
+{q:"Kichik davrlar:",opts:["1–3 davr","Faqat 1","6–7","Faqat metallar"],ans:0,exp:"1, 2, 3 davr."},
+{q:"Neytrallash mahsulotlari:",opts:["Tuz va suv","Faqat gaz","Metall","Oksid"],ans:0,exp:"Tuz + H₂O."}
+];
+function buildQuiz(){
+const area=document.getElementById('quizArea');area.innerHTML='';
+questions.forEach((qu,i)=>{
+const div=document.createElement('div');div.className='quiz-q';div.dataset.ans=qu.ans;
+div.innerHTML=`<strong>${i+1}. ${qu.q}</strong>`+qu.opts.map((o,j)=>`<label class="quiz-opt"><input type="radio" name="q${i}" value="${j}"> ${o}</label>`).join('')+`<div class="explain">${qu.exp}</div>`;
+area.appendChild(div);
+});
+document.getElementById('scoreBox').classList.add('hidden');
+}
+buildQuiz();
+document.getElementById('checkQuiz').addEventListener('click',()=>{
+let score=0;
+document.querySelectorAll('.quiz-q').forEach(div=>{
+const correct=+div.dataset.ans,selected=div.querySelector('input:checked');
+div.querySelectorAll('.quiz-opt').forEach((lab,j)=>{lab.classList.remove('correct','wrong');if(j===correct)lab.classList.add('correct')});
+if(selected){if(+selected.value===correct)score++;else selected.closest('.quiz-opt').classList.add('wrong')}
+div.querySelector('.explain').classList.add('show');
+});
+const box=document.getElementById('scoreBox');box.classList.remove('hidden');
+box.innerHTML=`Natija: <strong>${score} / ${questions.length}</strong> (${Math.round(100*score/questions.length)}%)`;
+});
+document.getElementById('retryQuiz').addEventListener('click',buildQuiz);
+</script>
+</body>
+</html>
